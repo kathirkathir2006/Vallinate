@@ -1,0 +1,147 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-manrope);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-space-grotesk);
+  --font-ui: var(--font-inter);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-teal: var(--teal);
+  --color-midnight: var(--midnight);
+  --color-matte: var(--matte);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+:root {
+  --midnight: #0a0f2c;
+  --teal: #00fff6;
+  --matte: #1e1e1e;
+  --background: #0a0f2c;
+  --foreground: #f4f7fb;
+  --card: #121833;
+  --card-foreground: #f4f7fb;
+  --popover: #121833;
+  --popover-foreground: #f4f7fb;
+  --primary: #00fff6;
+  --primary-foreground: #0a0f2c;
+  --secondary: #1e1e1e;
+  --secondary-foreground: #e8eef7;
+  --muted: #171d38;
+  --muted-foreground: #9aa6bf;
+  --accent: #1a2448;
+  --accent-foreground: #00fff6;
+  --destructive: #ff6b7a;
+  --border: rgb(0 255 246 / 14%);
+  --input: rgb(255 255 255 / 10%);
+  --ring: #00fff6;
+  --radius: 0.55rem;
+  --sidebar: #080c22;
+  --sidebar-foreground: #dce5f5;
+  --sidebar-primary: #00fff6;
+  --sidebar-primary-foreground: #0a0f2c;
+  --sidebar-accent: #141b3a;
+  --sidebar-accent-foreground: #00fff6;
+  --sidebar-border: rgb(0 255 246 / 10%);
+  --sidebar-ring: #00fff6;
+}
+
+.dark {
+  --background: #0a0f2c;
+  --foreground: #f4f7fb;
+  --card: #121833;
+  --card-foreground: #f4f7fb;
+  --popover: #121833;
+  --popover-foreground: #f4f7fb;
+  --primary: #00fff6;
+  --primary-foreground: #0a0f2c;
+  --secondary: #1e1e1e;
+  --secondary-foreground: #e8eef7;
+  --muted: #171d38;
+  --muted-foreground: #9aa6bf;
+  --accent: #1a2448;
+  --accent-foreground: #00fff6;
+  --destructive: #ff6b7a;
+  --border: rgb(0 255 246 / 14%);
+  --input: rgb(255 255 255 / 10%);
+  --ring: #00fff6;
+  --sidebar: #080c22;
+  --sidebar-foreground: #dce5f5;
+  --sidebar-primary: #00fff6;
+  --sidebar-primary-foreground: #0a0f2c;
+  --sidebar-accent: #141b3a;
+  --sidebar-accent-foreground: #00fff6;
+  --sidebar-border: rgb(0 255 246 / 10%);
+  --sidebar-ring: #00fff6;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    background-image:
+      radial-gradient(1200px 600px at 10% -10%, rgb(0 255 246 / 8%), transparent 55%),
+      radial-gradient(900px 500px at 100% 0%, rgb(60 90 255 / 12%), transparent 50%),
+      linear-gradient(180deg, #0a0f2c 0%, #0b1028 40%, #0a0f2c 100%);
+    background-attachment: fixed;
+    font-family: var(--font-manrope), var(--font-inter), sans-serif;
+  }
+  h1,
+  h2,
+  h3,
+  .font-heading {
+    font-family: var(--font-space-grotesk), var(--font-manrope), sans-serif;
+    letter-spacing: -0.02em;
+  }
+  .font-ui {
+    font-family: var(--font-inter), var(--font-manrope), sans-serif;
+  }
+}
+
+@layer utilities {
+  .panel {
+    @apply rounded-xl border border-border/80 bg-card/80 backdrop-blur-sm shadow-[0_0_0_1px_rgb(0_255_246_/_4%)];
+  }
+  .glow-teal {
+    box-shadow: 0 0 24px rgb(0 255 246 / 12%);
+  }
+  .text-teal {
+    color: #00fff6;
+  }
+  .nav-active {
+    @apply bg-sidebar-accent text-sidebar-accent-foreground;
+  }
+}
